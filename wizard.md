@@ -7,7 +7,7 @@ category: system
 version: 0.1.2
 summary: Connect your Withings. Health and your other apps get read-only sleep, activity and workouts (Withings has no recovery score).
 tags: [data]
-license: GPL-3.0-only
+license: MIT
 icon: icon.png
 source: https://github.com/oscarhenrycollins/wizard-withings
 runtime:
