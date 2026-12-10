@@ -4,7 +4,7 @@ id: wizard-withings
 name: Withings
 type: external
 category: system
-version: 0.1.3
+version: 0.1.4
 summary: Connect your Withings. Health and your other apps get read-only sleep, activity and workouts (Withings has no recovery score).
 tags: [data]
 license: MIT
