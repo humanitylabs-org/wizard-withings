@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent if '__file__' in globals() else Pa
 DATA = Path(os.environ.get('DATA_DIR', ROOT / '.data'))
 APP_ID = 'wizard-withings'
 NAME = 'Withings'
-VERSION = '0.1.2'
+VERSION = '0.1.3'
 PREFIX = '/' + APP_ID
 PORT = os.environ.get('PORT', '8834')
 AUTH_URL = os.environ.get('WITHINGS_AUTH_URL', 'https://account.withings.com/oauth2_user/authorize2')
@@ -979,11 +979,18 @@ class Handler(BaseHTTPRequestHandler):
         if not _host_ok(host):
             self.send(403, {'error': 'Unknown host.'}); return True
         origin = (self.headers.get('Origin') or '').lower()
-        if origin and origin not in TRUSTED_ORIGINS and urlsplit(origin).netloc != host:
+        if origin and origin not in TRUSTED_ORIGINS and urlsplit(origin).netloc != host and not (origin == 'null' and self.page_file()):
             self.send(403, {'error': 'Cross-origin request refused.'}); return True
         if write and not origin and (self.headers.get('Sec-Fetch-Site') or '') == 'cross-site':
             self.send(403, {'error': 'Cross-origin request refused.'}); return True
         return False
+
+    def page_file(self):
+        """A GET/HEAD of one of the page's own script/style/icon files. Wizard's sealed app windows (browser boundary,
+        wizard-os#133) load them from an opaque origin, and Chromium names it `Origin: null` even on a plain script or
+        stylesheet load; they hold no data, so that may load them. The page, the API and writes keep the rule."""
+        name = self.route()[1:]
+        return self.command in ('GET', 'HEAD') and '/' not in name and Path(name).suffix in ('.js', '.css', '.svg')
 
     def forwarded(self):
         return any(self.headers.get(h) for h in FORWARDED)
