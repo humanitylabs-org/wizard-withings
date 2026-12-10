@@ -1,7 +1,7 @@
 ---
 name: wizard-withings
 description: Use when the owner asks about his Withings connection, Withings setup or sync. Health questions go to Health.
-version: 0.1.3
+version: 0.1.4
 author: Humanity Labs
 license: MIT
 metadata:
